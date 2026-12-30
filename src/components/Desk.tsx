@@ -6,7 +6,6 @@ import { useChiptune } from "@/hooks/useChiptune";
 import FileIcons from "./FileIcons";
 import Nav from "./Nav";
 import Monitor from "./Monitor";
-import DeskWidgets from "./DeskWidgets";
 
 function formatClock(d: Date) {
   const h = d.getHours() % 12 || 12;
@@ -21,6 +20,9 @@ export default function Desk() {
   const [clock, setClock] = useState("");
   const music = useChiptune();
   const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const openApp = useCallback((page: AppId) => {
+    if (page !== "music" && page !== "resume") setApp(page);
+  }, []);
 
   useEffect(() => {
     const tick = () => setClock(formatClock(new Date()));
@@ -46,11 +48,10 @@ export default function Desk() {
 
   return (
     <div className="desk">
-      <Nav app={app} shots={shots} clock={clock} onOpen={setApp} onShoot={shoot} />
+      <Nav app={app} shots={shots} clock={clock} onOpen={openApp} onShoot={shoot} />
       <div className="main">
-        <FileIcons app={app} onOpen={setApp} />
-        <Monitor app={app} music={music} onOpen={setApp} />
-        <DeskWidgets music={music} onOpen={setApp} />
+        <FileIcons app={app} onOpen={openApp} />
+        <Monitor app={app} music={music} onOpen={openApp} />
       </div>
       {flash && <div className="fl" style={{ position: "absolute", inset: 0, background: "#fff", zIndex: 9999, pointerEvents: "none" }} />}
     </div>

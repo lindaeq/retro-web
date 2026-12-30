@@ -1,65 +1,10 @@
-import { DIAL, KEYS, MENU } from "@/lib/desk";
-import type { AppId } from "@/lib/desk";
-import { sx } from "@/lib/sx";
+"use client";
 
-function MenuBar({ clock, onOpen }: { clock: string; onOpen: (app: AppId) => void }) {
-  return (
-    <div className="mbar">
-      <button className="mi" onClick={() => onOpen("about")} style={sx("background:#ff5fa2;border-right:3px solid #2b1a14")}>
-        ▲ DESK
-      </button>
-      {MENU.map((m) => (
-        <button key={m.app} className="mi" onClick={() => onOpen(m.app)}>
-          {m.label}
-        </button>
-      ))}
-      <div style={{ flex: 1 }} />
-      <div style={sx("padding:0 16px;font:700 12px/1 var(--silk),monospace")} suppressHydrationWarning>
-        {clock}
-      </div>
-    </div>
-  );
-}
+import { useEffect, useRef, useState } from "react";
+import { DIAL, MENU } from "@/lib/desk";
+import type { AppId } from "@/lib/desk";
 
 interface Props {
-  app: AppId;
-  shots: number;
-  onOpen: (app: AppId) => void;
-  onShoot: () => void;
-}
-
-/** the camera-plate header: dial, name plate, file keys (same order as the left icons), frame counter, shutter */
-function CameraPlate({ app, shots, onOpen, onShoot }: Props) {
-  return (
-    <header className="plate">
-      <div className="pin">
-        <div className="dial" aria-hidden="true" style={{ transform: `rotate(${DIAL[app] * 60}deg)` }}>
-          <i />
-          <b />
-        </div>
-        <div className="nm" style={sx("font:700 26px/1 var(--silk),monospace;letter-spacing:.08em;border:4px solid #2b1a14;padding:8px 14px;background:#fff4ea")}>
-          LINDA
-        </div>
-        <nav aria-label="Main" style={sx("display:flex;flex-wrap:wrap;gap:8px;flex:1;justify-content:center")}>
-          {KEYS.map((k) => (
-            <button key={k.app} className="kb" data-on={app === k.app} onClick={() => onOpen(k.app)}>
-              {k.label}
-            </button>
-          ))}
-        </nav>
-        <div
-          className="hm"
-          style={sx("background:#2b1a14;color:#ff9ccd;padding:6px 12px;font:400 24px/1 var(--vt),monospace;border-radius:4px;white-space:nowrap")}
-        >
-          FRAME {String((shots % 36) + 1).padStart(2, "0")}/36
-        </div>
-        <button className="shut" onClick={onShoot} aria-label="Shutter" />
-      </div>
-    </header>
-  );
-}
-
-interface NavProps {
   app: AppId;
   shots: number;
   clock: string;
@@ -67,12 +12,79 @@ interface NavProps {
   onShoot: () => void;
 }
 
-/** top of the desk: the menubar plus the camera plate (dial, name, file keys, shutter) */
-export default function Nav({ app, shots, clock, onOpen, onShoot }: NavProps) {
+export default function Nav({ app, shots, clock, onOpen, onShoot }: Props) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    let startY = -1;
+    const move = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      if (event.clientY <= 64) setMenuOpen(true);
+      else if (event.clientY > 80) setMenuOpen(false);
+    };
+    const leave = (event: PointerEvent) => {
+      if (event.pointerType === "mouse" && !event.relatedTarget) setMenuOpen(false);
+    };
+    const start = (event: TouchEvent) => { startY = event.touches[0]?.clientY ?? -1; };
+    const end = (event: TouchEvent) => {
+      const endY = event.changedTouches[0]?.clientY ?? startY;
+      if (startY >= 0 && startY < 48 && startY - endY > 12) {
+        setMenuOpen(true);
+        if (hideTimer.current) clearTimeout(hideTimer.current);
+        hideTimer.current = setTimeout(() => setMenuOpen(false), 5000);
+      }
+    };
+    window.addEventListener("touchstart", start, { passive: true });
+    window.addEventListener("touchend", end, { passive: true });
+    window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("pointerout", leave);
+    return () => {
+      window.removeEventListener("touchstart", start);
+      window.removeEventListener("touchend", end);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerout", leave);
+      if (hideTimer.current) clearTimeout(hideTimer.current);
+    };
+  }, []);
+
+  const openPage = (page: AppId) => {
+    onOpen(page);
+    setMenuOpen(false);
+  };
+
+  const revealTouchMenu = () => {
+    setMenuOpen(true);
+    if (hideTimer.current) clearTimeout(hideTimer.current);
+    hideTimer.current = setTimeout(() => setMenuOpen(false), 5000);
+  };
+
   return (
     <>
-      <MenuBar clock={clock} onOpen={onOpen} />
-      <CameraPlate app={app} shots={shots} onOpen={onOpen} onShoot={onShoot} />
+      <div className="taskbar-zone" data-open={menuOpen}
+        onKeyDown={(event) => { if (event.key === "Escape") setMenuOpen(false); }}
+        onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false); }}>
+        <button className="taskbar-trigger" aria-label="Show desktop menu" aria-expanded={menuOpen}
+          onFocus={() => setMenuOpen(true)} onClick={revealTouchMenu} />
+        <div className="mbar">
+          <button className="mi desk-menu" onClick={() => openPage("about")}>▲ DESK</button>
+          {MENU.map((item) => (
+            <button key={item.app} className="mi" disabled={item.app === "music" || item.app === "resume"}
+              title={item.app === "music" || item.app === "resume" ? "Coming soon" : undefined}
+              onClick={() => openPage(item.app)}>{item.label}</button>
+          ))}
+          <span className="menu-clock" suppressHydrationWarning>{clock}</span>
+        </div>
+      </div>
+      <header className="plate">
+        <div className="pin">
+          <div className="dial" aria-hidden="true" style={{ transform: `rotate(${DIAL[app] * 60}deg)` }}>
+            <i /><b />
+          </div>
+          <div className="frame-count">FRAME {String((shots % 36) + 1).padStart(2, "0")}/36</div>
+          <button className="shut" onClick={onShoot} aria-label="Shutter" />
+        </div>
+      </header>
     </>
   );
 }

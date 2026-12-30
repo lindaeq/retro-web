@@ -8,8 +8,17 @@ const projects: Project[] = [
     award: "🏆 WINNER · HACK WESTERN 13",
     tech: "raspberry pi 5 · qnx · arduino · opencv · react · typescript · web serial · flask · node.js · postgresql · gemini api",
     description:
-      "30-second space arcade game that tracks eye movements and reaction times to help pre-assess ADHD and dyspraxia in children.",
+      "medical pre-screening game measuring saccadic intrusions using qnx rtos, rasberry pi, & arduino",
     image: "project-brighteye.jpg",
+  },
+  {
+    title: "grabbit",
+    link: "https://github.com/lindaeq/grabbit/blob/main/README.md",
+    award: "🏆 WINNER",
+    tech: "esp32 · ble · edge impulse · gemini · fastapi · firebase · react · vite",
+    description:
+      "claw-clip wearable that captures video, gps, & audio evidence upon trigger to help victims of violence obtain justice in court",
+    image: "project-grabbit.png",
   },
   {
     title: "bumpitup",
@@ -17,7 +26,7 @@ const projects: Project[] = [
     award: "🏆 OVERALL WINNER · UW WIE HACKS",
     tech: "react 19 · typescript · tailwind css · firebase · node.js · openai api · recharts",
     description:
-      "Mobile-first prenatal physio app that helps women stay active during pregnancy and rebuild strength after birth.",
+      "empowering expecting mothers with personalized exercise care plans (mediapipe) and rehabilitation progress monitoring",
     images: ["project-bumpitup-1.jpg", "project-bumpitup-2.png"],
     imageFit: "contain",
   },
@@ -26,22 +35,16 @@ const projects: Project[] = [
     link: "https://github.com/lindaeq/auri",
     tech: "figma · react · next.js · typescript · edge impulse · google gemini api · arduino · socket.io",
     description:
-      "AI-powered wearable that turns important sounds into vibrations and LED alerts for deaf and hard-of-hearing users.",
+      "keeps the deaf safe and aware via wearable that translates sounds into vibration & led flashing",
     image: "project-auri.png",
   },
   {
     title: "digdeep",
-    link: "https://github.com/SuhanaAkhter/DigDeep",
+    link: "https://github.com/lindaeq/dig-deep",
     tech: "html · css · python · js · sqlite",
     description:
-      "Web app for volleyball coaches and players to track and analyze team and individual performance stats, with role-based dashboards, player and game management, and per-set stat tracking.",
+      "Full-stack volleyball performance tracker web app built with Python (Flask, Jinja), SQLite, and JavaScript, featuring a role-based REST API for coaches to manage rosters and track live stats, and more.",
     image: "project-digdeep.png",
-  },
-  {
-    title: "project five",
-    link: "#",
-    tech: "tech stack tbd",
-    description: "Details coming soon.",
   },
 ];
 

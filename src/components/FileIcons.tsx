@@ -5,8 +5,9 @@ export default function FileIcons({ app, onOpen }: { app: AppId; onOpen: (app: A
   return (
     <nav className="icons" aria-label="Files">
       {FILE_ICONS.map((f) => (
-        <button key={f.label} className="ic" data-on={app === f.app} onClick={() => onOpen(f.app)}>
-          <span className={`ico ${f.icon}`} />
+        <button key={f.label} className="ic" data-on={app === f.app} disabled={f.app === "music" || f.app === "resume"}
+          title={f.app === "music" || f.app === "resume" ? "Coming soon" : undefined} onClick={() => onOpen(f.app)}>
+          <span className="icon-box"><span className={`ico ${f.icon}`} /></span>
           <span className="lbl">{f.label}</span>
         </button>
       ))}

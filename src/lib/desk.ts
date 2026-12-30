@@ -59,6 +59,7 @@ export const FILE_ICONS: { label: string; icon: string; app: AppId }[] = [
   { label: "experience", icon: "i-case", app: "experience" },
   { label: "resume.pdf", icon: "i-doc", app: "resume" },
   { label: "misc", icon: "i-pal", app: "design" },
+  { label: "music", icon: "i-cd", app: "music" },
 ];
 
 /** images live in /public (same as the old site) */

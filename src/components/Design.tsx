@@ -5,35 +5,27 @@ import { sx } from "@/lib/sx";
 const designs: Project[] = [
   {
     title: "women in cs",
-    tech: "social media posts · event promotion",
-    description:
-      "Social media posts for University of Waterloo Women in Computer Science (WiCS), including promotion for the career panel.",
+    description: "director of publicity @ uw wics",
     image: "design-wics.png",
   },
   {
     title: "spark of luminosity",
-    tech: "event poster · sponsor poster",
-    description:
-      "Event and sponsor poster designs for LunarHacks x SYRC's Spark of Luminosity hackathon.",
+    description: "event & sponsor designs for lunarhacks x syrc spark of luminosity symposium",
     image: "design-luminosity.png",
   },
   {
     title: "scrapyard ottawa",
-    tech: "instagram posts · badges/lanyards",
-    description:
-      "Instagram posts plus hacker, organizer, mentor, and sponsor badges and lanyards for Scrapyard Ottawa.",
+    description: "promotion & badges for ottawa's first overnight hackathon",
     image: "design-scrapyard.png",
   },
   {
     title: "neapolitan web",
-    tech: "web design concept",
-    description: "An alternate pastel Neapolitan concept for this portfolio site.",
+    description: "pastel neapolitan concept portfolio",
     image: "design-neapolitan.png",
   },
   {
     title: "design four",
-    tech: "tech stack tbd",
-    description: "Details coming soon.",
+    description: "details soon.",
   },
 ];
 
@@ -59,7 +51,7 @@ export default function Design() {
         <div style={sx("font:400 30px/1.1 var(--vt),monospace")}>
           duolingo streak
           <br />
-          <span style={{ fontSize: 22 }}>[LANGUAGE]</span>
+          <span style={{ fontSize: 22 }}>[FRENCH]</span>
         </div>
       </div>
     </div>
