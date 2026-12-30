@@ -317,3 +317,6 @@ body{background-attachment:fixed}
 .ic:disabled .ico{filter:grayscale(.6)}
 .ic:disabled:hover .lbl{background:#fff4ea}
 .taskbar-zone .mi:disabled:hover{background:none;color:#2b1a14}
+
+/* let the hello window grow with the about column */
+.about-copy .hw{width:100%;max-width:660px;box-sizing:border-box}
