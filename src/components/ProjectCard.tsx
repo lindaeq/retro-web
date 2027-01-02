@@ -3,7 +3,7 @@ import { sx } from "@/lib/sx";
 
 export interface Project {
   title: string;
-  link?: string;
+  links?: { label: string; href: string }[];
   award?: string;
   tech?: string;
   description?: string;
@@ -91,25 +91,12 @@ export function Photo({
   );
 }
 
-export default function ProjectCard({ title, link, award, tech, description, image, images, imageFit }: Project) {
+export default function ProjectCard({ title, links, award, tech, description, image, images, imageFit }: Project) {
   return (
     <article className="card">
       <Photo image={image} images={images} imageFit={imageFit} award={award} label={title} />
       <div style={sx("padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1")}>
-        <div style={sx("display:flex;align-items:center;gap:8px")}>
-          <span style={sx("font:400 22px/1.1 var(--righteous),sans-serif")}>{title}</span>
-          {link && (
-            <a
-              href={link}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${title} repository`}
-              style={sx("font:700 14px/1 var(--silk),monospace;color:#8a5a38;text-decoration:none")}
-            >
-              ↗
-            </a>
-          )}
-        </div>
+        <span style={sx("font:400 22px/1.1 var(--righteous),sans-serif")}>{title}</span>
         {tech && (
           <div className="lab" style={{ lineHeight: 1.6 }}>
             {tech}
@@ -119,6 +106,16 @@ export default function ProjectCard({ title, link, award, tech, description, ima
           <p className="tx" style={sx("margin:0;font-size:14px;line-height:1.55")}>
             {description}
           </p>
+        )}
+        {links && links.length > 0 && (
+          <div className="project-links">
+            {links.map((link) => (
+              <a key={link.href} className="project-link" href={link.href} target="_blank" rel="noopener noreferrer"
+                aria-label={`${title} · ${link.label} (opens in a new tab)`}>
+                {link.label} ↗
+              </a>
+            ))}
+          </div>
         )}
       </div>
     </article>

@@ -320,3 +320,18 @@ body{background-attachment:fixed}
 
 /* let the hello window grow with the about column */
 .about-copy .hw{width:100%;max-width:660px;box-sizing:border-box}
+
+.project-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.project-link{display:inline-flex;align-items:center;justify-content:center;border:2px solid #2b1a14;background:#fff4ea;color:#2b1a14;box-shadow:2px 2px 0 #2b1a14;padding:6px 9px;font:700 10px/1.2 var(--silk),monospace;text-decoration:none}
+.project-link:hover,.project-link:focus-visible{background:#ff9ccd}
+.project-link:active{transform:translate(2px,2px);box-shadow:none}
+
+/* keep the about panels together on wide monitors */
+@media(min-width:701px){
+  .fc.about-screen{
+    grid-template-columns:minmax(0,660px) minmax(130px,280px);
+    justify-content:center;
+    gap:clamp(20px,4%,48px);
+    padding-inline:clamp(18px,3.2%,40px);
+  }
+}

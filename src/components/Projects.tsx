@@ -3,8 +3,22 @@ import type { Project } from "./ProjectCard";
 
 const projects: Project[] = [
   {
+    title: "fluid audio visualizer",
+    links: [
+      { label: "try it out", href: "https://fluid-audio-visualizer.vercel.app/" },
+      { label: "github", href: "https://github.com/lindaeq/fluid-audio-visualizer" },
+    ],
+    tech: "webgl2 · glsl · web audio api · vite",
+    description:
+      "fluid visualizer that reacts to uploaded songs or live microphone input at 60 FPS to render eight dynamic metaballs with custom GLSL shaders",
+    image: "project-fluid-audio-visualizer.jpg",
+  },
+  {
     title: "brighteye",
-    link: "https://github.com/lindaeq/BrightEye",
+    links: [
+      { label: "devpost", href: "https://devpost.com/software/brighteye" },
+      { label: "github", href: "https://github.com/lindaeq/BrightEye" },
+    ],
     award: "🏆 WINNER · HACK WESTERN 13",
     tech: "raspberry pi 5 · qnx · arduino · opencv · react · typescript · web serial · flask · node.js · postgresql · gemini api",
     description:
@@ -13,8 +27,8 @@ const projects: Project[] = [
   },
   {
     title: "grabbit",
-    link: "https://github.com/lindaeq/grabbit/blob/main/README.md",
-    award: "🏆 WINNER",
+    links: [{ label: "github", href: "https://github.com/lindaeq/grabbit" }],
+    award: "🏆 OVERALL WINNER · HERHACKS",
     tech: "esp32 · ble · edge impulse · gemini · fastapi · firebase · react · vite",
     description:
       "claw-clip wearable that captures video, gps, & audio evidence upon trigger to help victims of violence obtain justice in court",
@@ -22,7 +36,10 @@ const projects: Project[] = [
   },
   {
     title: "bumpitup",
-    link: "https://github.com/lindaeq/BUMPitup",
+    links: [
+      { label: "devpost", href: "https://devpost.com/software/bump-it-up" },
+      { label: "github", href: "https://github.com/lindaeq/BUMPitup" },
+    ],
     award: "🏆 OVERALL WINNER · UW WIE HACKS",
     tech: "react 19 · typescript · tailwind css · firebase · node.js · openai api · recharts",
     description:
@@ -32,7 +49,7 @@ const projects: Project[] = [
   },
   {
     title: "auri",
-    link: "https://github.com/lindaeq/auri",
+    links: [{ label: "github", href: "https://github.com/lindaeq/auri" }],
     tech: "figma · react · next.js · typescript · edge impulse · google gemini api · arduino · socket.io",
     description:
       "keeps the deaf safe and aware via wearable that translates sounds into vibration & led flashing",
@@ -40,7 +57,7 @@ const projects: Project[] = [
   },
   {
     title: "digdeep",
-    link: "https://github.com/lindaeq/dig-deep",
+    links: [{ label: "github", href: "https://github.com/lindaeq/dig-deep" }],
     tech: "html · css · python · js · sqlite",
     description:
       "Full-stack volleyball performance tracker web app built with Python (Flask, Jinja), SQLite, and JavaScript, featuring a role-based REST API for coaches to manage rosters and track live stats, and more.",
