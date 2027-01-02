@@ -81,6 +81,9 @@ export default function Nav({ app, shots, clock, onOpen, onShoot }: Props) {
           <div className="dial" aria-hidden="true" style={{ transform: `rotate(${DIAL[app] * 60}deg)` }}>
             <i /><b />
           </div>
+          <a className="repo-link" href="https://github.com/lindaeq/retro-web" target="_blank" rel="noopener noreferrer">
+           view website repo ↗
+          </a>
           <div className="frame-count">FRAME {String((shots % 36) + 1).padStart(2, "0")}/36</div>
           <button className="shut" onClick={onShoot} aria-label="Shutter" />
         </div>

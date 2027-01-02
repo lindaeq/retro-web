@@ -349,3 +349,7 @@ body{background-attachment:fixed}
   .liner{justify-self:center}
   .hello-row{grid-template-columns:1fr;gap:2px}
 }
+.repo-link{margin-left:0;color:#62402a;font:400 clamp(12px,2dvh,17px)/1 var(--vt),monospace;white-space:nowrap;text-decoration:underline;text-underline-offset:2px}
+.repo-link:hover,.repo-link:focus-visible{color:#2b1a14}
+.repo-link:focus-visible{outline:2px solid #2b1a14;outline-offset:3px}
+.waterloo-shield{display:inline-block;width:.8em;height:1em;vertical-align:-.12em;margin-inline:.06em;flex:none}
