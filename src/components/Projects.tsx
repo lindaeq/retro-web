@@ -35,6 +35,13 @@ const projects: Project[] = [
     image: "project-grabbit.png",
   },
   {
+    title: "codemap",
+    links: [{ label: "github", href: "https://github.com/lindaeq/codemap" }],
+    tech: "python · fastapi · uvicorn · d3.js · html · css · javascript",
+    description: "see how files in a python project connect to eachother",
+    image: "project-codemap.png",
+  },
+  {
     title: "bumpitup",
     links: [
       { label: "devpost", href: "https://devpost.com/software/bump-it-up" },
