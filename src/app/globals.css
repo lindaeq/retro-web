@@ -326,12 +326,26 @@ body{background-attachment:fixed}
 .project-link:hover,.project-link:focus-visible{background:#ff9ccd}
 .project-link:active{transform:translate(2px,2px);box-shadow:none}
 
-/* keep the about panels together on wide monitors */
-@media(min-width:701px){
-  .fc.about-screen{
-    grid-template-columns:minmax(0,660px) minmax(130px,280px);
-    justify-content:center;
-    gap:clamp(20px,4%,48px);
-    padding-inline:clamp(18px,3.2%,40px);
-  }
+/* size the about panels from the monitor's available space */
+.fc.about-screen{
+  grid-template-columns:minmax(0,1fr) clamp(140px,26%,280px);
+  justify-content:stretch;
+  gap:clamp(14px,3%,36px);
+  padding-inline:clamp(14px,3.2%,40px);
+}
+.about-copy{width:100%;min-width:0}
+.about-copy .hw{width:100%;max-width:660px}
+.liner{width:100%;max-width:280px;min-width:0;box-sizing:border-box}
+.liner-photo{width:100%;aspect-ratio:.88;height:auto;max-height:none;flex:none}
+
+/* let file labels determine the sidebar width */
+.main{grid-template-columns:max-content minmax(0,1fr)}
+.icons{padding-inline:4px}
+.ic{min-width:max-content}
+.ic .lbl{max-width:none;white-space:nowrap}
+
+@container (max-width:520px){
+  .fc.about-screen{grid-template-columns:minmax(0,1fr);gap:18px}
+  .liner{justify-self:center}
+  .hello-row{grid-template-columns:1fr;gap:2px}
 }
